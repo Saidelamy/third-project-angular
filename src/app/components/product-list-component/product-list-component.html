@@ -1,10 +1,9 @@
-@if(product){
+@if(eachProduct){
 <div class="card p-3 mt-3">
   <h2>Details:</h2>
-  <p><b>Name:</b> {{ product.name }}</p>
-  <p><b>Price:</b> {{ product.price | currency : 'EGP' }}</p>
-  <p><b>Date:</b> {{ product.date | date : 'fullDate' }}</p>
-  <p><b>Credit:</b> {{ product.creditCardNumber | creditCard }}</p>
+  <img class="w-25" src="{{ eachProduct.image }}" alt="" />
+  <p><b>Name:</b> {{ eachProduct.name }}</p>
+  <p><b>Price:</b> {{ eachProduct.price | currency : 'EGP' }}</p>
+  <p><b>quantity:</b> {{ eachProduct.quantity }}</p>
 </div>
-
 }

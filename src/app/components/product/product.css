@@ -24,3 +24,23 @@
   padding: 15px 30px;
   border: 0;
 }
+
+.product img {
+  width: 100%;
+}
+.outofstock {
+  color: blue;
+  font-weight: 900;
+}
+.lastoneitem {
+  color: red;
+  font-weight: 900;
+}
+.lasttwoitem {
+  color: orange;
+  font-weight: 900;
+}
+.inStock {
+  color: green;
+  font-weight: 900;
+}

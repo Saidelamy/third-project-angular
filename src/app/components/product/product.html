@@ -1,27 +1,36 @@
-<!-- first task -->
-<div class="product" appProduct>
-  <div class="product-details">
-    <img src="imgs/OIP (2).webp" alt="Product" />
-    <h3>ابل ايفون x مع فايس</h3>
-    <p>لا توجد تقييمات</p>
-    <p>20.500 جنيه</p>
-  </div>
-  <div class="btn-contaner">
-    <button>اضف الي الشنطه</button>
-  </div>
-</div>
+<select [(ngModel)]="selectedCategory" (ngModelChange)="filteredProducts()">
+  @for(category of categories; track category) {
+  <option [value]="category">{{ category }}</option>
+  }
+</select>
 
 <!-- second -->
 
 <div class="products-pipe row container m-auto mt-5">
-  @for( product of products ;track product.id){
+  @for( product of filteredProduct ;track product.id){
   <div class="product-field col-3" appProduct>
-    <img class="w-100 mb-5" src="{{ product.img }}" alt="" />
+    <img class="w-100 mb-5" src="{{ product.image }}" alt="" />
     <h3>{{ product.name }}</h3>
     <p>Price: {{ product.price | currency : 'EGP' }}</p>
-    <p>Price: {{ product.date | date : 'fullDate' }}</p>
-    <p>credit Number: {{ product.creditCardNumber | creditCard }}</p>
-    <button class="btn-contaner" (click)="handleViewDetails(product)">View Details</button>
+    <p>quantity :{{ product.quantity }}</p>
+    @switch (product.quantity) { @case (0) {
+    <p class="outofstock">out of stock</p>
+    } @case (1) {
+    <p class="lastoneitem">Last one item</p>
+    } @case (2) {
+    <p class="lasttwoitem">Last two item</p>
+    } @default {
+    <p class="inStock">In stock</p>
+    } }
+
+    <button
+      class="btn btn-primary"
+      (click)="decreaseProduct(product)"
+      [disabled]="product.quantity === 0"
+    >
+      Buy
+    </button>
+    <button class="btn-contaner" (click)="handleViewDetails(product.id)">View Details</button>
   </div>
   }
 </div>

@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Product } from './components/product/product';
-import { CreditCardPipe } from './pipes/credit-card-pipe';
+
+import { Nav } from './components/nav/nav';
+import { Footer } from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Product, CreditCardPipe],
+  imports: [RouterOutlet, Nav, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

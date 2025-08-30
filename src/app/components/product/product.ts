@@ -1,60 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, OnChanges } from '@angular/core';
 import { ProductDirective } from '../../Directives/product';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { CreditCardPipe } from '../../pipes/credit-card-pipe';
 import { ProductListComponent } from '../product-list-component/product-list-component';
+import { Iproduct } from '../../models/iproduct';
+import { FormsModule } from '@angular/forms';
+import { ProductsService } from '../../services/products-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product',
-  imports: [ProductDirective, CurrencyPipe, DatePipe, CreditCardPipe, ProductListComponent],
+  imports: [ProductDirective, FormsModule, CurrencyPipe, ProductListComponent],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
 export class Product {
-  products: any[] = [
-    {
-      id: 1,
-      name: 'Prod 1',
-      quantity: 5,
-      price: 100,
-      date: new Date(),
-      creditCardNumber: '1234567812345678',
-      img: 'imgs/OIP (2).webp',
-    },
-    {
-      id: 2,
-      name: 'Prod 2',
-      quantity: 8,
-      price: 250,
-      date: new Date(),
-      creditCardNumber: '9876543210987654',
-      img: 'imgs/OIP (2).webp',
-    },
-    {
-      id: 3,
-      name: 'Prod 3',
-      quantity: 10,
-      price: 300,
-      date: new Date(),
-      creditCardNumber: '1111222233334444',
-      img: 'imgs/OIP (2).webp',
-    },
-    {
-      id: 4,
-      name: 'Prod 4',
-      quantity: 1,
-      price: 500,
-      date: new Date(),
-      creditCardNumber: '5555666677778888',
-      img: 'imgs/OIP (2).webp',
-    },
-  ];
+  products: Iproduct[];
+  searchLetter: string = '';
+  selectedCategory: string = 'All';
+  filteredProduct: Iproduct[] = [];
+  categories: string[] = ['All', 'Electronics', 'Clothes', 'Furniture'];
+
+  constructor(private _ProductsService: ProductsService, private router: Router) {
+    this.products = this._ProductsService.getAllProduct();
+    this.filteredProduct = this.products;
+  }
 
   productDetails: any = null;
 
-  // push if it array of product but = because this is obj for only one product
-  handleViewDetails(product: any) {
-    this.productDetails = product;
-    console.log(`${product.name}`);
+  filteredProducts() {
+    this.filteredProduct = this._ProductsService.filterProducts(
+      this.products,
+      this.selectedCategory
+    );
+  }
+
+  // ui
+  decreaseProduct(product: Iproduct) {
+    if (product.quantity > 0) {
+      product.quantity--;
+    }
+  }
+  handleViewDetails(id: number) {
+    this.router.navigate(['/product', id]);
+    console.log(id);
   }
 }
