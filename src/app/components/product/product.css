@@ -1,0 +1,26 @@
+.product {
+  width: 30%;
+  padding: 15px;
+}
+.product-details {
+  text-align: end;
+}
+.product button {
+  background-color: #3b4c8a;
+  color: #fff;
+  padding: 15px 30px;
+  border: 0;
+}
+.btn-contaner {
+  text-align: center;
+}
+.product-field {
+  padding: 30px;
+}
+
+.products-pipe button {
+  background-color: #3b4c8a;
+  color: #fff;
+  padding: 15px 30px;
+  border: 0;
+}

@@ -1,0 +1,10 @@
+@if(product){
+<div class="card p-3 mt-3">
+  <h2>Details:</h2>
+  <p><b>Name:</b> {{ product.name }}</p>
+  <p><b>Price:</b> {{ product.price | currency : 'EGP' }}</p>
+  <p><b>Date:</b> {{ product.date | date : 'fullDate' }}</p>
+  <p><b>Credit:</b> {{ product.creditCardNumber | creditCard }}</p>
+</div>
+
+}
